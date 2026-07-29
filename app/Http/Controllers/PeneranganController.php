@@ -21,11 +21,11 @@ class PeneranganController extends Controller
         return view('penerangan.create', compact('kelurahan'));
     }
 
-    public function store(Request $requesr)
+    public function store(Request $request)
     {
         $request->validate([
             'nama_jalan' => 'required|string|max:255',
-            'kelurahan_id' => 'required|exists:kelurahan,id',
+            'kelurahan_id' => 'required|exists:kelurahangit,id',
             'kondisi' => 'required|string',
             'keterangan' => 'nullable|string',
         ]);
@@ -39,14 +39,14 @@ class PeneranganController extends Controller
     {
         $penerangan = Penerangan::findOrFail($id);
         $kelurahan = Kelurahan::all();
-        return view('penerangan.edit', compact('penerangan', 'kelurahan,'));
+        return view('penerangan.edit', compact('penerangan', 'kelurahan'));
     }
 
     public function update(Request $request, $id)
     {
         $request->validate([
             'nama_jalan' => 'required|string|max:255',
-            'kelurahan_id' => 'required|exists::kelurahan,id',
+            'kelurahan_id' => 'required|exists:kelurahan,id',
             'kondisi' => 'required|string',
             'keterangan' => 'nullable|string',
         ]);

@@ -13,6 +13,11 @@
         
         <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-200">
             <div class="overflow-x-auto">
+                <div class="mb-4">
+                    <a href="{{ route('penerangan.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow">
+                        + Tambah Data Penerangan
+                    </a>
+                </div>
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-800 text-white">
                     <tr>
@@ -61,4 +66,4 @@
         </div>
     </div>
 </body>
-</html>php artisan serve
+</html>
